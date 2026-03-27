@@ -1,0 +1,48 @@
+{
+  "name": "employee-notes",
+  "version": "1.0.0",
+  "description": "Private employee note tracking tool",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "rebuild": "electron-rebuild -f -w better-sqlite3-multiple-ciphers",
+    "postinstall": "electron-rebuild -f -w better-sqlite3-multiple-ciphers",
+    "dist": "electron-builder --win zip dir"
+  },
+  "dependencies": {
+    "better-sqlite3-multiple-ciphers": "^12.8.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.6.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.internal.employee-notes",
+    "productName": "Employee Notes",
+    "win": {
+      "target": [
+        { "target": "zip", "arch": ["x64"] },
+        { "target": "dir", "arch": ["x64"] }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3-multiple-ciphers/**/*"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>Employee Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="header-left">
+      <span class="app-icon">&#128101;</span>
+      <h1 class="app-title">Employee Notes</h1>
+    </div>
+    <div class="header-right">
+      <button id="btn-privacy-toggle" class="btn-privacy locked"
+              title="Screen capture protected. Click to expose.">
+        <span class="privacy-icon">&#128274;</span>
+        <span class="privacy-label">PROTECTED</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Navigation ─────────────────────────────────────────────────────── -->
+  <nav id="app-nav">
+    <button class="nav-tab active" data-view="issues">All Notes</button>
+    <button class="nav-tab" data-view="employees">Employees</button>
+  </nav>
+
+  <!-- ── Main Content ───────────────────────────────────────────────────── -->
+  <main id="app-main">
+
+    <!-- Issues View -->
+    <section id="view-issues" class="view active">
+      <div class="view-toolbar">
+        <input type="text" id="search-input" placeholder="&#128269; Search issues..." />
+        <select id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="open">Open</option>
+          <option value="in-progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="closed">Closed</option>
+        </select>
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option value="performance">Performance</option>
+          <option value="behavior">Behavior</option>
+          <option value="attendance">Attendance</option>
+          <option value="conduct">Conduct</option>
+          <option value="other">Other</option>
+        </select>
+        <select id="filter-employee">
+          <option value="">All Employees</option>
+        </select>
+        <button id="btn-clear-filters" class="btn-secondary btn-sm">Clear</button>
+        <button id="btn-new-issue" class="btn-primary">+ New Note</button>
+      </div>
+      <div id="issues-list" class="card-list"></div>
+    </section>
+
+    <!-- Employees View -->
+    <section id="view-employees" class="view">
+      <div class="view-toolbar">
+        <span class="toolbar-spacer"></span>
+        <button id="btn-new-employee" class="btn-primary">+ New Employee</button>
+      </div>
+      <div id="employees-list" class="card-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Content Shield (visible lock screen) ──────────────────────────── -->
+  <div id="content-shield" class="content-shield">
+    <div class="shield-inner">
+      <span class="shield-icon">&#128274;</span>
+      <p class="shield-title">Content Protected</p>
+      <p class="shield-sub">Click <strong>PROTECTED</strong> in the header to reveal</p>
+    </div>
+  </div>
+
+  <!-- ── Modal Overlay ──────────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-box" class="modal-box">
+      <button id="modal-close" class="btn-modal-close" title="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

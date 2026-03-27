@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(ls \"D:\\\\repo\\\\Employees\\\\node_modules\\\\better-sqlite3-multiple-ciphers\\\\build\\\\Release\"\" 2>/dev/null && echo \"native module built\" || echo \"native module NOT built \")",
+      "Bash(ls node_modules/better-sqlite3-multiple-ciphers/build/Release/*.node)",
+      "Bash(node_modules/.bin/electron-rebuild -f -w better-sqlite3-multiple-ciphers)",
+      "Bash(npm show:*)",
+      "Bash(node_modules/.bin/electron-builder)",
+      "Bash(CSC_IDENTITY_AUTO_DISCOVERY=false node_modules/.bin/electron-builder)",
+      "Bash(WIN_CSC_LINK=\"\" CSC_IDENTITY_AUTO_DISCOVERY=false node_modules/.bin/electron-builder --win nsis)",
+      "Bash(powershell -Command \"Compress-Archive -Path ''''dist\\\\win-unpacked\\\\*'''' -DestinationPath ''''dist\\\\Employee Issues Portable.zip'''' -Force\")",
+      "Bash(timeout 5 node_modules/.bin/electron .)",
+      "Bash(node_modules/.bin/electron-builder --win zip dir)",
+      "Bash(ls dist/win-unpacked/*.exe)",
+      "Bash(powershell -Command \"Remove-Item ''dist\\\\Employee Notes Portable.zip'' -ErrorAction SilentlyContinue; Compress-Archive -Path ''dist\\\\win-unpacked\\\\*'' -DestinationPath ''dist\\\\Employee Notes Portable.zip'' -Force\")",
+      "Bash(node_modules/.bin/electron-builder --win dir)",
+      "Bash(powershell -Command \"Remove-Item ''''dist\\\\Employee Notes Portable.zip'''' -ErrorAction SilentlyContinue; Compress-Archive -Path ''''dist\\\\win-unpacked\\\\*'''' -DestinationPath ''''dist\\\\Employee Notes Portable.zip'''' -Force\")"
+    ]
+  }
+}
